@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilih Unit — OTW.in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a01d7855ac93cab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../armada/Armada.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Kembali ke katalog armada" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Detail Unit</h1>
+      </div>
+
+      <button id="fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Simpan unit favorit" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+        <span id="fav-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Unit Hero & Identity -->
+      <section aria-label="Informasi unit" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+        <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9thGCNmnFI9jRuNr_oukFXlrpFydHWSteAbdLXnLbE6p3zsaq318_-xgCFrMZlO9RwkSMgZuIhrptNqOCF0e99Lu4166vAleKph7KBz4-RKsR_Tv5zk1qmRNLTgpO1KxdRSX1f09d1dlrkIh0erbflUzXNx4gmfYLMXMacyUNxiQctqW-l1ukBkySuIrPY1FJewPnNJQGHX86QNyHrxy2Uhqc5tQRRpLY2xHcUH-2CZ_Y" alt="Honda Brio RS warna putih" class="w-full h-52 object-cover block" data-stitch-original-src="481f74067068221c===../../images/car_brio_rs.jpg">
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">City Car</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Honda Brio RS</h2>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">2024 • B 1824 KJA</span>
+            </div>
+
+            <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface shrink-0">
+              <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+            </div>
+          </div>
+
+          <!-- Key Specs -->
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">5 Kursi</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Transmisi Matic</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">local_gas_station</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Bensin</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">ac_unit</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">AC Dingin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Durasi Sewa Custom -->
+      <section aria-label="Pengaturan durasi sewa" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Durasi sewa</span>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Tanggal mulai</span>
+            <input id="start-date-input" type="date" value="2026-12-12" class="w-full h-12 px-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface tabular-nums focus:bg-light-surface-container-lowest focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Jumlah hari</span>
+            <div class="h-12 px-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+              <button type="button" id="days-minus" aria-label="Kurangi jumlah hari" class="w-9 h-9 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface inline-flex items-center justify-center hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <div class="flex items-baseline gap-gutter-xs">
+                <input id="custom-days-input" type="number" min="1" max="30" value="2" inputmode="numeric" aria-label="Jumlah hari sewa" class="w-10 p-0 text-center bg-transparent border-0 font-headline text-title-md text-light-on-surface tabular-nums focus:ring-0 focus:outline-none">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">hari</span>
+              </div>
+              <button type="button" id="days-plus" aria-label="Tambah jumlah hari" class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dokumen Jaminan (KTP & SIM A) -->
+      <section aria-label="Dokumen jaminan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Dokumen jaminan</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Unggah foto KTP dan SIM A aktif sebelum lanjut ke pembayaran.</p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-primary shrink-0">Wajib</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- Upload KTP -->
+          <label class="cursor-pointer rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+            <input type="file" accept="image/*" class="sr-only" data-doc-input="ktp">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" data-doc-icon="ktp" aria-hidden="true">badge</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Foto KTP</span>
+            <span data-design-text-token="label-md" data-doc-status="ktp" class="font-label text-label-md text-light-on-surface-variant">Unggah foto</span>
+          </label>
+
+          <!-- Upload SIM A -->
+          <label class="cursor-pointer rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container p-gutter-md flex flex-col items-center justify-center text-center gap-gutter-xs transition-colors duration-state-change ease-state-change">
+            <input type="file" accept="image/*" class="sr-only" data-doc-input="sim">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" data-doc-icon="sim" aria-hidden="true">directions_car</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Foto SIM A</span>
+            <span data-design-text-token="label-md" data-doc-status="sim" class="font-label text-label-md text-light-on-surface-variant">Unggah foto</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Data terenkripsi dan hanya digunakan untuk verifikasi sewa.</span>
+        </div>
+      </section>
+
+      <!-- Ringkasan Biaya & CTA -->
+      <section aria-label="Ringkasan biaya" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="summary-rate-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tarif sewa (2 hari)</span>
+            <span id="summary-subtotal" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Rp 640.000</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Asuransi dasar</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Termasuk</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Total bayar</span>
+            <span id="summary-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">Rp 640.000</span>
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md h-12 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Konfirmasi sewa</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell (Shell Parity with Dashboard & Armada) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="grid grid-cols-4 items-center">
+        <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Beranda</span>
+        </a>
+        <a href="../armada/Armada.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Armada</span>
+        </a>
+        <a href="#pesanan" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Pesanan</span>
+        </a>
+        <a href="../login/Login.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Akun</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var dailyRate = 320000;
+      var daysInput = document.getElementById('custom-days-input');
+      var minusBtn = document.getElementById('days-minus');
+      var plusBtn = document.getElementById('days-plus');
+      var rateLabel = document.getElementById('summary-rate-label');
+      var subtotalEl = document.getElementById('summary-subtotal');
+      var totalEl = document.getElementById('summary-total');
+      var favBtn = document.getElementById('fav-btn');
+      var favIcon = document.getElementById('fav-icon');
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function updateSummary(days) {
+        var validDays = Math.max(1, Math.min(30, Number(days) || 1));
+        if (daysInput) daysInput.value = validDays;
+        var total = formatRupiah(dailyRate * validDays);
+        if (rateLabel) rateLabel.textContent = 'Tarif sewa (' + validDays + ' hari)';
+        if (subtotalEl) subtotalEl.textContent = total;
+        if (totalEl) totalEl.textContent = total;
+      }
+
+      if (minusBtn && daysInput) {
+        minusBtn.addEventListener('click', function () {
+          updateSummary((Number(daysInput.value) || 1) - 1);
+        });
+      }
+
+      if (plusBtn && daysInput) {
+        plusBtn.addEventListener('click', function () {
+          updateSummary((Number(daysInput.value) || 1) + 1);
+        });
+      }
+
+      if (daysInput) {
+        daysInput.addEventListener('input', function () {
+          updateSummary(daysInput.value);
+        });
+      }
+
+      if (favBtn && favIcon) {
+        favBtn.addEventListener('click', function () {
+          var isFav = favBtn.getAttribute('aria-pressed') === 'true';
+          var next = !isFav;
+          favBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+          favIcon.style.fontVariationSettings = next ? "'FILL' 1" : "'FILL' 0";
+          favBtn.classList.toggle('text-light-primary', next);
+          favBtn.classList.toggle('text-light-on-surface', !next);
+        });
+      }
+
+      var docInputs = document.querySelectorAll('[data-doc-input]');
+      docInputs.forEach(function (input) {
+        input.addEventListener('change', function () {
+          var key = input.getAttribute('data-doc-input');
+          var statusEl = document.querySelector('[data-doc-status="' + key + '"]');
+          var iconEl = document.querySelector('[data-doc-icon="' + key + '"]');
+          var card = input.closest('label');
+          if (input.files && input.files.length > 0) {
+            if (statusEl) {
+              statusEl.textContent = 'Terunggah';
+              statusEl.classList.remove('text-light-on-surface-variant');
+              statusEl.classList.add('text-light-primary');
+            }
+            if (iconEl) iconEl.textContent = 'check_circle';
+            if (card) {
+              card.classList.remove('border-dashed', 'border-light-outline-variant');
+              card.classList.add('border-light-primary');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

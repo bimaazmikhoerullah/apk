@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">OTW.in</string>
+    <string name="brand_tagline">Rental Mobil Terpercaya</string>
+    <string name="rtdb_database_url" translatable="false">https://otwin-89dca-default-rtdb.asia-southeast1.firebasedatabase.app/</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_fleet">Armada</string>
+    <string name="nav_orders">Pesanan</string>
+    <string name="nav_account">Akun</string>
+    <string name="action_skip">Lewati</string>
+    <string name="action_start_register">Mulai daftar</string>
+    <string name="action_existing_account">Sudah punya akun? Masuk</string>
+    <string name="action_login">Masuk ke akun</string>
+    <string name="action_continue_google">Lanjutkan dengan Google</string>
+    <string name="action_register_google">Daftar dengan Google</string>
+    <string name="action_register_now">Daftar sekarang</string>
+    <string name="action_sign_out">Keluar dari akun</string>
+    <string name="cd_brand_logo">Logo OTW.in</string>
+    <string name="cd_notifications">Notifikasi</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_favorite">Simpan unit favorit</string>
+    <string name="cd_toggle_password">Tampilkan kata sandi</string>
+    <string name="cd_qris_code">Kode QR pembayaran QRIS OTW.in</string>
+</resources>

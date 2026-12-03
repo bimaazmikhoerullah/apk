@@ -1,0 +1,6 @@
+{
+  "name": "OTW.in",
+  "description": "Aplikasi rental mobil terpercaya dengan katalog armada, verifikasi jaminan KTP & SIM A, serta pembayaran QRIS dan tunai.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

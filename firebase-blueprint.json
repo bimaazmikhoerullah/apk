@@ -1,0 +1,241 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated renter profile, verification documents, preferences, and saved favorite fleet IDs.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching document ID."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Renter full legal name."
+        },
+        "username": {
+          "type": "string",
+          "description": "Renter handle."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Renter email address."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Renter phone number."
+        },
+        "city": {
+          "type": "string",
+          "description": "Selected pickup city."
+        },
+        "nik": {
+          "type": "string",
+          "description": "16-digit Indonesian National ID number."
+        },
+        "simNumber": {
+          "type": "string",
+          "description": "14-digit Indonesian Driver License (SIM A) number."
+        },
+        "ktpFileName": {
+          "type": "string",
+          "description": "Selected KTP photo filename or label."
+        },
+        "simFileName": {
+          "type": "string",
+          "description": "Selected SIM A photo filename or label."
+        },
+        "ktpUploaded": {
+          "type": "boolean",
+          "description": "Whether KTP document has been uploaded."
+        },
+        "simUploaded": {
+          "type": "boolean",
+          "description": "Whether SIM A document has been uploaded."
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["unverified", "pending", "approved", "rejected"],
+          "description": "KYC verification status."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Order notifications preference."
+        },
+        "favoriteCarIds": {
+          "type": "array",
+          "description": "Bounded list of favorite vehicle IDs (max 20)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "fullName",
+        "username",
+        "email",
+        "phone",
+        "city",
+        "nik",
+        "simNumber",
+        "ktpFileName",
+        "simFileName",
+        "ktpUploaded",
+        "simUploaded",
+        "verificationStatus",
+        "notificationsEnabled",
+        "favoriteCarIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RentalOrder": {
+      "title": "RentalOrder",
+      "description": "A user vehicle rental reservation with QRIS or Cash payment and admin verification state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "bookingCode": {
+          "type": "string",
+          "description": "Human-readable booking code (e.g., OTW-2026-084)."
+        },
+        "carId": {
+          "type": "string",
+          "description": "Fleet vehicle ID."
+        },
+        "carName": {
+          "type": "string",
+          "description": "Fleet vehicle display name."
+        },
+        "carCategory": {
+          "type": "string",
+          "description": "Vehicle category label."
+        },
+        "carYearPlate": {
+          "type": "string",
+          "description": "Vehicle year and plate text."
+        },
+        "carImageKey": {
+          "type": "string",
+          "description": "Asset key for bundled vehicle photo."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "ISO start date (YYYY-MM-DD)."
+        },
+        "dateRangeLabel": {
+          "type": "string",
+          "description": "Formatted date range string."
+        },
+        "days": {
+          "type": "integer",
+          "description": "Number of rental days (1 to 30)."
+        },
+        "dailyRate": {
+          "type": "integer",
+          "description": "Daily tariff in IDR."
+        },
+        "serviceFee": {
+          "type": "integer",
+          "description": "Service fee in IDR."
+        },
+        "totalAmount": {
+          "type": "integer",
+          "description": "Total amount payable in IDR."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["qris", "cash"],
+          "description": "Selected payment method."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"],
+          "description": "Current payment status."
+        },
+        "adminStatus": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Admin verification status for renter KTP and SIM A."
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["pending", "active", "done"],
+          "description": "Lifecycle state of the rental order."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional pickup or rental notes."
+        },
+        "poolLocation": {
+          "type": "string",
+          "description": "Pickup pool address."
+        },
+        "paidAtLabel": {
+          "type": "string",
+          "description": "Formatted payment confirmation timestamp."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "bookingCode",
+        "carId",
+        "carName",
+        "carCategory",
+        "carYearPlate",
+        "carImageKey",
+        "startDate",
+        "dateRangeLabel",
+        "days",
+        "dailyRate",
+        "serviceFee",
+        "totalAmount",
+        "paymentMethod",
+        "paymentStatus",
+        "adminStatus",
+        "orderStatus",
+        "notes",
+        "poolLocation",
+        "paidAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private user profile, verification state, preferences, and favorites isolated to the authenticated user."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/RentalOrder"
+      },
+      "description": "User-scoped rental orders subcollection."
+    }
+  }
+}

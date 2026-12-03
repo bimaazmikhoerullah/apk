@@ -1,0 +1,513 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Armada — OTW.in</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0a01d7855ac93cab===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B7C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#2151DA',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col">
+    <!-- Top App Bar (Shell Parity with Dashboard) -->
+    <header class="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-10 h-10 rounded-md bg-light-primary flex items-center justify-center text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Halo, Budi</span>
+          <div class="flex items-center gap-gutter-xs text-light-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Jakarta Selatan</span>
+          </div>
+        </div>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifikasi" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+      <!-- Page Heading & Mode Switch -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-component-id="typography-headline" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface text-balance">Katalog Armada</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Pilih unit siap jalan dengan inspeksi harian dan asuransi dasar.</p>
+        </div>
+
+        <!-- Search + Sort -->
+        <div class="flex flex-col gap-gutter-sm">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+            <span class="sr-only">Cari model armada</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-gutter-lg text-light-outline text-title-lg pointer-events-none" aria-hidden="true">search</span>
+              <input id="armada-search" type="search" placeholder="Cari Brio, HR-V, Innova, atau Ioniq..." class="w-full h-12 pl-11 pr-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            </div>
+          </label>
+
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Kategori armada">
+          <button type="button" data-filter="all" aria-selected="true" class="px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">Semua</button>
+          <button type="button" data-filter="city" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">City Car</button>
+          <button type="button" data-filter="mpv" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">MPV</button>
+          <button type="button" data-filter="suv" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">SUV</button>
+          <button type="button" data-filter="ev" aria-selected="false" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">Listrik</button>
+        </div>
+      </section>
+
+      <!-- Result Counter -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span id="armada-count" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">5 unit tersedia</span>
+      </div>
+
+      <!-- Fleet Grid -->
+      <section aria-label="Daftar armada" id="armada-grid" class="grid grid-cols-1 gap-gutter-md">
+        <!-- Unit 1: Honda Brio RS -->
+        <article data-car-card data-category="city" data-price="320000" data-popular="1" data-name="honda brio rs city car" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9thGCNmnFI9jRuNr_oukFXlrpFydHWSteAbdLXnLbE6p3zsaq318_-xgCFrMZlO9RwkSMgZuIhrptNqOCF0e99Lu4166vAleKph7KBz4-RKsR_Tv5zk1qmRNLTgpO1KxdRSX1f09d1dlrkIh0erbflUzXNx4gmfYLMXMacyUNxiQctqW-l1ukBkySuIrPY1FJewPnNJQGHX86QNyHrxy2Uhqc5tQRRpLY2xHcUH-2CZ_Y" alt="Honda Brio RS warna putih" class="w-full h-44 object-cover block" data-stitch-original-src="481f74067068221c===../../images/car_brio_rs.jpg">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">City Car</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Honda Brio RS</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+                <span data-design-text-token="body-md">5 Kursi</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Matic</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                <span data-design-text-token="body-md">Bensin</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-price-text data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp 320.000</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">per hari</span>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pilih unit</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 2: Honda HR-V SE -->
+        <article data-car-card data-category="suv" data-price="580000" data-popular="2" data-name="honda hrv se suv" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIFAeguidRWtMHPnrlz4AMgVA6TMZSApy58dfmtWJ8-ius-tIFD3VBvyccrf539MECICouRBFjbwfvd3efCTG7T79Zp_IqziaQO_4-9pVCdaxwESJ2V4irXcFlpbL3qv1XLfIaC9L6ZdG95McpB5DmVFjrGDxTfzD2xR6LjRVZrlV5aA7O_TGBcVOCNPliKE17rNkatA0DzhRjymr8Utdx6xsRBs9FynZGumSomicpliyfyw" alt="Honda HR-V SE warna putih" class="w-full h-44 object-cover block" data-stitch-original-src="20490215f3af878b===../../images/car_hrv_suv.jpg">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">SUV</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Honda HR-V SE</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+                <span data-design-text-token="body-md">5 Kursi</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Matic</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                <span data-design-text-token="body-md">Bensin</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-price-text data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp 580.000</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">per hari</span>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pilih unit</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 3: Mitsubishi Xpander -->
+        <article data-car-card data-category="mpv" data-price="450000" data-popular="3" data-name="mitsubishi xpander mpv" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBew8l6200gjW1N013OAO0aT2z-80opw-hSwWX6imJMZd-H_66wmng9A8IoH_sQAcrp8uy3XYLM2QVS8GQi7ChZ1qKW9fI5fG81_HEK6uMy7vpYfGEPKeL69j-4UNt-Dkev9VuMlJsLPhMzeaEikeGpcSLgMNgMpcg0yhsjdwosM2s2CTPRk4ESm0UX1W59LtmJgPLMS6IGA8xtJ2IudXFyfBqvs0ZXjGi50v_6Z1e93x31Hs0PWqHtNw" alt="Mitsubishi Xpander warna putih" class="w-full h-44 object-cover block" data-stitch-original-src="5eec67c0207d6100===../../images/car_xpander_mpv.jpg">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">MPV Keluarga</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Mitsubishi Xpander</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.8</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+                <span data-design-text-token="body-md">7 Kursi</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Matic</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                <span data-design-text-token="body-md">Bensin</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-price-text data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp 450.000</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">per hari</span>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pilih unit</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 4: Toyota Innova Zenix -->
+        <article data-car-card data-category="mpv" data-price="720000" data-popular="4" data-name="toyota innova zenix hybrid mpv" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSrmEVG-JDYQdCMs-aeG0Uuk2e-w9ehOTRVWn-s0NtHqLoXM7RzOWQR-pclGhdB89TSyWTm1uApyHcPmd8E9S4THil48PGHm_wX8sj68I9j8Ys32PKGJ8txIXtcE9kzO_0gNM9MTULX_Oji0A8r6Sg1UjcwG3Jp36hwj0epxNfWvaWoU-0BhzYPNaMhqgXPhzv-638ztHErA4guxdTLWpsLazyUB_MtZIQCzWrZny8N80PrmK0L0c" alt="Toyota Innova Zenix warna putih" class="w-full h-44 object-cover block" data-stitch-original-src="e3f60e5154fa311e===../../images/car_innova_mpv.jpg">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">MPV Hybrid</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Toyota Innova Zenix</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">4.9</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+                <span data-design-text-token="body-md">7 Kursi</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Matic</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+                <span data-design-text-token="body-md">Hybrid</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-price-text data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp 720.000</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">per hari</span>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pilih unit</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Unit 5: Hyundai Ioniq 5 -->
+        <article data-car-card data-category="ev" data-price="950000" data-popular="5" data-name="hyundai ioniq 5 listrik ev" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxEvaXunecIsMlNvIv7IW5lUz5K-S5PgVLpwKkIce8DeuK8l_BYPv3Fvg3ZiuUbuPRp67HiF2J2NKCuQK9wX5m4ddobIEkZHJybh-LkgaFKPQhojE2mYFrGysKUciJsz4rjLvEmhpAVCOH201-ekAeyJ7w6Qw_BOCUStWnbmMeIJOCvmCOVRabZR7D9SJOjORJqhaq0vkUXFQMmlvWwA3bWQMQa93LeK5z63K9z-sAER-kwNpO" alt="Hyundai Ioniq 5 warna putih" class="w-full h-44 object-cover block" data-stitch-original-src="b97caf165a2def8a===../../images/car_ioniq_ev.jpg">
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Mobil Listrik</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant">Tersedia</span>
+                </div>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Hyundai Ioniq 5</h2>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-light-surface-container-low text-light-on-surface">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">5.0</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-lg text-light-on-surface-variant">
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">airline_seat_recline_normal</span>
+                <span data-design-text-token="body-md">5 Kursi</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+                <span data-design-text-token="body-md">Matic</span>
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-body text-body-md">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+                <span data-design-text-token="body-md">Listrik</span>
+              </span>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span data-price-text data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary tabular-nums">Rp 950.000</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">per hari</span>
+              </div>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm h-10 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Pilih unit</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Shell (Shell Parity with Dashboard) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="grid grid-cols-4 items-center">
+        <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Beranda</span>
+        </a>
+        <a href="#armada" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">directions_car</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Armada</span>
+        </a>
+        <a href="#pesanan" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Pesanan</span>
+        </a>
+        <a href="../login/Login.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Akun</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      var cards = document.querySelectorAll('[data-car-card]');
+      var searchInput = document.getElementById('armada-search');
+      var countEl = document.getElementById('armada-count');
+      var activeFilter = 'all';
+
+      function updateView() {
+        var query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category');
+          var name = card.getAttribute('data-name') || '';
+          var show = (activeFilter === 'all' || cat === activeFilter) && (!query || name.indexOf(query) !== -1);
+          card.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+
+        if (countEl) countEl.textContent = visible + ' unit tersedia';
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (other) {
+            var selected = other === btn;
+            other.setAttribute('aria-selected', selected ? 'true' : 'false');
+            other.classList.toggle('bg-light-primary', selected);
+            other.classList.toggle('text-light-on-primary', selected);
+            other.classList.toggle('bg-light-surface-container-lowest', !selected);
+            other.classList.toggle('text-light-on-surface', !selected);
+            other.classList.toggle('border', !selected);
+            other.classList.toggle('border-light-outline-variant', !selected);
+          });
+          updateView();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', updateView);
+    })();
+  </script>
+
+
+</body></html>

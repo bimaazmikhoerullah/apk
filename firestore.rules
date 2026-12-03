@@ -1,0 +1,168 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all unmatched paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 80 &&
+             data.username is string && data.username.size() >= 1 && data.username.size() <= 40 &&
+             data.email is string && data.email.size() >= 3 && data.email.size() <= 120 &&
+             data.phone is string && data.phone.size() <= 30 &&
+             data.city is string && data.city.size() >= 1 && data.city.size() <= 60 &&
+             data.nik is string && data.nik.size() <= 20 &&
+             data.simNumber is string && data.simNumber.size() <= 20 &&
+             data.ktpFileName is string && data.ktpFileName.size() <= 120 &&
+             data.simFileName is string && data.simFileName.size() <= 120 &&
+             data.ktpUploaded is bool &&
+             data.simUploaded is bool &&
+             data.verificationStatus in ['unverified', 'pending', 'approved', 'rejected'] &&
+             data.notificationsEnabled is bool &&
+             data.favoriteCarIds is list && data.favoriteCarIds.size() <= 20 &&
+             (data.favoriteCarIds.size() == 0 || data.favoriteCarIds[0] is string);
+    }
+
+    function isValidRentalOrder(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.bookingCode is string && data.bookingCode.size() >= 5 && data.bookingCode.size() <= 32 &&
+             data.carId is string && data.carId.size() >= 1 && data.carId.size() <= 64 &&
+             data.carName is string && data.carName.size() >= 1 && data.carName.size() <= 80 &&
+             data.carCategory is string && data.carCategory.size() >= 1 && data.carCategory.size() <= 40 &&
+             data.carYearPlate is string && data.carYearPlate.size() >= 1 && data.carYearPlate.size() <= 60 &&
+             data.carImageKey is string && data.carImageKey.size() >= 1 && data.carImageKey.size() <= 40 &&
+             data.startDate is string && data.startDate.size() >= 8 && data.startDate.size() <= 20 &&
+             data.dateRangeLabel is string && data.dateRangeLabel.size() >= 1 && data.dateRangeLabel.size() <= 40 &&
+             data.days is int && data.days >= 1 && data.days <= 30 &&
+             data.dailyRate is int && data.dailyRate >= 10000 && data.dailyRate <= 10000000 &&
+             data.serviceFee is int && data.serviceFee >= 0 && data.serviceFee <= 1000000 &&
+             data.totalAmount is int && data.totalAmount >= 10000 && data.totalAmount <= 300000000 &&
+             data.paymentMethod in ['qris', 'cash'] &&
+             data.paymentStatus in ['unpaid', 'paid'] &&
+             data.adminStatus in ['pending', 'approved', 'rejected'] &&
+             data.orderStatus in ['pending', 'active', 'done'] &&
+             data.notes is string && data.notes.size() <= 300 &&
+             data.poolLocation is string && data.poolLocation.size() >= 1 && data.poolLocation.size() <= 100 &&
+             data.paidAtLabel is string && data.paidAtLabel.size() <= 60;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'fullName', 'username', 'email', 'phone', 'city',
+                         'nik', 'simNumber', 'ktpFileName', 'simFileName',
+                         'ktpUploaded', 'simUploaded', 'verificationStatus',
+                         'notificationsEnabled', 'favoriteCarIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'fullName', 'username', 'email', 'phone', 'city',
+                         'nik', 'simNumber', 'ktpFileName', 'simFileName',
+                         'ktpUploaded', 'simUploaded', 'verificationStatus',
+                         'notificationsEnabled', 'favoriteCarIds', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().createdAt is timestamp &&
+                       incoming().createdAt <= request.time &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isSignedIn() &&
+                       isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().updatedAt is timestamp &&
+                       incoming().updatedAt <= request.time &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['fullName', 'username', 'phone', 'city', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['nik', 'simNumber', 'ktpFileName', 'simFileName', 'ktpUploaded', 'simUploaded', 'verificationStatus', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['notificationsEnabled', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['favoriteCarIds', 'updatedAt'])
+                       );
+
+      allow delete: if isSignedIn() && isValidId(userId) && isOwner(userId);
+
+      match /orders/{orderId} {
+        allow get: if isSignedIn() && isValidId(userId) && isValidId(orderId) && isOwner(userId);
+        allow list: if isSignedIn() && isOwner(userId);
+
+        allow create: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(orderId) &&
+                         isOwner(userId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().orderStatus in ['pending', 'active'] &&
+                         incoming().keys().hasAll([
+                           'userId', 'bookingCode', 'carId', 'carName', 'carCategory',
+                           'carYearPlate', 'carImageKey', 'startDate', 'dateRangeLabel',
+                           'days', 'dailyRate', 'serviceFee', 'totalAmount',
+                           'paymentMethod', 'paymentStatus', 'adminStatus', 'orderStatus',
+                           'notes', 'poolLocation', 'paidAtLabel', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'bookingCode', 'carId', 'carName', 'carCategory',
+                           'carYearPlate', 'carImageKey', 'startDate', 'dateRangeLabel',
+                           'days', 'dailyRate', 'serviceFee', 'totalAmount',
+                           'paymentMethod', 'paymentStatus', 'adminStatus', 'orderStatus',
+                           'notes', 'poolLocation', 'paidAtLabel', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().createdAt is timestamp &&
+                         incoming().createdAt <= request.time &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         isValidRentalOrder(incoming());
+
+        allow update: if isSignedIn() &&
+                         isValidId(userId) &&
+                         isValidId(orderId) &&
+                         isOwner(userId) &&
+                         isValidRentalOrder(incoming()) &&
+                         existing().orderStatus != 'done' &&
+                         incoming().userId == existing().userId &&
+                         incoming().bookingCode == existing().bookingCode &&
+                         incoming().carId == existing().carId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().updatedAt is timestamp &&
+                         incoming().updatedAt <= request.time &&
+                         (
+                           incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'paidAtLabel', 'orderStatus', 'updatedAt']) ||
+                           incoming().diff(existing()).affectedKeys().hasOnly(['adminStatus', 'orderStatus', 'updatedAt']) ||
+                           (incoming().diff(existing()).affectedKeys().hasOnly(['orderStatus', 'updatedAt']) && incoming().orderStatus == 'done')
+                         );
+
+        allow delete: if isSignedIn() && isValidId(userId) && isValidId(orderId) && isOwner(userId);
+      }
+    }
+  }
+}
